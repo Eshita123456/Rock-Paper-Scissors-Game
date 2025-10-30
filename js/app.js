@@ -1,4 +1,4 @@
-; (function () {
+;(function () {
   const U_KEY = 'rps_userScore',
     C_KEY = 'rps_cpuScore',
     WIN_AT = 15
@@ -28,14 +28,21 @@
   $$('.chip[data-choice]').forEach(btn =>
     btn.addEventListener('click', () => playRound(btn.dataset.choice))
   )
+
+  // Play Again resets only round
   playAgainBtn.addEventListener('click', goToSelect)
+
+  // Next goes to Hurray page
   nextBtn.addEventListener('click', showHurray)
 
+  // Hurray Play Again resets entire match
   $('#hurrayPlayAgain').addEventListener('click', () => {
     resetMatch()
     goToSelect()
     hurray.classList.add('hidden')
   })
+
+  // Rules toggle
   $('#rulesBtn').addEventListener('click', () =>
     $('#rulesCard').classList.toggle('hidden')
   )
@@ -87,17 +94,18 @@
     youPick.classList.add(user)
     pcPick.classList.add(comp)
 
-    $('#nextBtn').classList.add('hidden'); // hide next by default
+    // Hide Next button by default
+    nextBtn.classList.add('hidden')
 
     if (result === 'win') {
-      youPick.classList.add('winner');
-      $('#resultText').innerHTML = 'YOU WIN<br><span>AGAINST PC</span>';
-      $('#nextBtn').classList.remove('hidden'); // show next
+      youPick.classList.add('winner')
+      $('#resultText').innerHTML = 'YOU WIN<br><span>AGAINST PC</span>'
+      nextBtn.classList.remove('hidden') // Show Next button only on WIN
     } else if (result === 'lose') {
-      pcPick.classList.add('winner');
-      $('#resultText').innerHTML = 'YOU LOST<br><span>AGAINST PC</span>';
+      pcPick.classList.add('winner')
+      $('#resultText').innerHTML = 'YOU LOST<br><span>AGAINST PC</span>'
     } else {
-      $('#resultText').textContent = 'TIE UP';
+      $('#resultText').textContent = 'TIE UP'
     }
 
     goToResult()
