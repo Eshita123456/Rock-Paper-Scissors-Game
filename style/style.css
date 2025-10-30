@@ -1,0 +1,598 @@
+/* Base */
+:root {
+  --bg: #8cc461;
+  --chip-size: 140px;
+  --orange: #eca922;
+  --blue: #0074e0;
+  --purple: #8f2de2;
+  --white: #fff;
+  --text: #1b1b1b;
+  --shadow: 0 8px 16px rgba(0, 0, 0, .2);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  font-family: Arial, sans-serif;
+  color: var(--white);
+}
+
+.container {
+  max-width: 1000px;
+  margin: 30px auto;
+  padding: 0 16px;
+}
+
+.topbar {
+  border: 5px solid rgba(255, 255, 255, 0.7);
+  border-radius: 12px;
+  padding: 12px 20px;   /* reduced padding for compact look */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 160px;        /* force smaller header height */
+}
+
+
+.title {
+  font-weight: 500;
+  line-height: 1.1;
+  color: #fff;
+}
+
+.title span {
+  display: block;
+  font-size: 34px;     /* slightly smaller text */
+  line-height: 1.2;
+  letter-spacing: 1px;
+}
+
+
+/* ===== Score Cards ===== */
+.scores {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.score-card {
+  width: 130px;
+  height: 130px;
+  background: #fff;
+  border-radius: 8px;
+  border: 2px solid #000;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+  padding: 6px;
+}
+
+.score-card .label {
+  font-size: 15px;
+  font-weight: bold;
+  color: #222;
+  margin-bottom: 4px;
+  text-align: center;
+}
+
+.score-card .value {
+  font-size: 48px;   /* nice big number */
+  font-weight: 900;
+  color: #000;
+  line-height: 1;
+  margin-top: auto;  /* pushes number lower neatly */
+}
+/* ===== GAME AREA ===== */
+.stage-select .graph {
+  position: relative;
+  width: 500px;
+  height: 450px;
+  margin: 80px auto 0;
+}
+
+/* ===== Triangle Lines ===== */
+.line {
+  position: absolute;
+  height: 6px;                 /* thinner like screenshot */
+  background: #000;            /* solid black */
+  border-radius: 10px;
+}
+
+.l1 {
+  top: 80px;
+  left: 120px;
+  width: 260px;
+}
+
+.l2 {
+  top: 100px;
+  left: 90px;
+  width: 280px;
+  transform: rotate(60deg);
+  transform-origin: left center;
+}
+
+.l3 {
+  top: 100px;
+  right: 90px;
+  width: 280px;
+  transform: rotate(-60deg);
+  transform-origin: right center;
+}
+
+
+/* Chips */
+.chip {
+  width: var(--chip-size);
+  height: var(--chip-size);
+  border-radius: 50%;
+  background: var(--white);
+  display: grid;
+  place-items: center;
+  border: 16px solid var(--white);
+  position: absolute;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: border-color 0.3s ease, opacity 0.3s ease;
+}
+
+.chip img {
+  width: 50%;
+  height: 50%;
+}
+
+/* Correct positions */
+.chip--rock {
+  top: 20px;
+  left: 0;
+  border-color: var(--blue);
+}
+
+.chip--scissors {
+  top: 20px;
+  right: 0;
+  border-color: var(--purple);
+}
+
+.chip--paper {
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  border-color: var(--orange);
+}
+
+/* Dim losers */
+.chip.loser {
+  border-color: #999 !important;
+  opacity: 0.6;
+}
+
+/* Winner glowing animation */
+.chip.winner {
+  position: relative;
+  z-index: 2;
+}
+
+/* Winner glowing rings */
+.chip.winner::before,
+.chip.winner::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: pulse 1.5s infinite ease-in-out;
+  z-index: -1;
+}
+
+.chip.winner::before {
+  width: 180px;
+  height: 180px;
+  border: 8px solid rgba(255, 255, 255, 0.4);
+}
+
+.chip.winner::after {
+  width: 220px;
+  height: 220px;
+  border: 8px solid rgba(255, 255, 255, 0.2);
+  animation-delay: 0.75s;
+}
+
+@keyframes pulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0.8);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scale(1.4);
+    opacity: 0;
+  }
+}
+
+/* ROCK */
+.chip.winner.rock::before,
+.chip.winner.rock::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: pulse 1.5s infinite ease-in-out;
+  z-index: -1;
+}
+
+.chip.winner.rock::before {
+  width: 160px;
+  height: 160px;
+  border: 8px solid rgba(134, 15, 245, 0.5);
+}
+
+.chip.winner.rock::after {
+  width: 200px;
+  height: 200px;
+  border: 8px solid rgba(6, 4, 121, 0.3);
+  animation-delay: 0.75s;
+}
+
+/* PAPER */
+.chip.winner.paper::before,
+.chip.winner.paper::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: pulse 1.5s infinite ease-in-out;
+  z-index: -1;
+}
+
+.chip.winner.paper::before {
+  width: 160px;
+  height: 160px;
+  border: 8px solid rgba(86, 0, 224, 0.5);
+}
+
+.chip.winner.paper::after {
+  width: 200px;
+  height: 200px;
+  border: 8px solid rgba(0, 116, 224, 0.3);
+  animation-delay: 0.75s;
+}
+
+/* SCISSORS */
+.chip.winner.scissors::before,
+.chip.winner.scissors::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: pulse 1.5s infinite ease-in-out;
+  z-index: -1;
+}
+
+.chip.winner.scissors::before {
+  width: 160px;
+  height: 160px;
+  border: 8px solid rgba(143, 45, 226, 0.5);
+}
+
+.chip.winner.scissors::after {
+  width: 200px;
+  height: 200px;
+  border: 8px solid rgba(143, 45, 226, 0.3);
+  animation-delay: 0.75s;
+}
+
+/* Pulse animation */
+@keyframes pulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0.8);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scale(1.4);
+    opacity: 0;
+  }
+}
+
+/* Rules button */
+.rules-btn {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  padding: 12px 24px;           /* bigger button */
+  font-size: 16px;
+  font-weight: 800;
+  background: #fff;
+  color: #000;
+  border: 3px solid #000;       /* solid black border */
+  border-radius: 12px;          /* rounded corners */
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.rules-btn:hover {
+  background: #000;
+  color: #fff;
+}
+
+.rules {
+  position: fixed;
+  right: 24px;
+  bottom: 76px;
+  width: 290px;
+  background: #004429;
+  color: #fff;
+  border: 6px solid #fff;
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.rules__close {
+  position: absolute;
+  right: -16px;
+  top: -16px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  background: red;
+  color: #fff;
+  font-weight: 800;
+}
+
+/* ===== Result Screen ===== */
+.stage-result {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  margin-top: 100px;
+  text-align: center;
+}
+
+.stage-result .pick {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.stage-result .pick__label {
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.stage-result .chip {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--white);
+  box-shadow: var(--shadow);
+  position: relative;
+}
+
+/* Border colors based on type */
+.chip.rock {
+  border: 16px solid var(--orange);
+}
+
+.chip.paper {
+  border: 16px solid var(--blue);
+}
+
+.chip.scissors {
+  border: 16px solid var(--purple);
+}
+
+.stage-result .chip img {
+  width: 60%;
+  height: 60%;
+}
+
+/* Center Result */
+.result-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.result-text {
+  font-size: 2rem;
+  font-weight: bold;
+  text-align: center;
+}
+
+.result-text span {
+  display: block;
+  font-size: 1rem;
+  margin-top: 5px;
+}
+
+.result-buttons {
+  display: flex;
+  gap: 16px;            /* space between buttons */
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.btn {
+  padding: 12px 26px;
+  font-size: 16px;
+  border-radius: 10px;
+  border: none;
+  font-weight: 800;
+  cursor: pointer;
+  background: #fff;
+  color: #000;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background: #000;
+  color: #fff;
+  transform: scale(1.05);
+}
+
+.btn--ghost {
+  background: transparent;
+  border: 3px solid #fff;
+  color: #fff;
+}
+
+/* Overlay */
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  text-align: center;
+  z-index: 100;
+}
+
+.hurray-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.hurray-content h2 {
+  font-size: 48px;
+  font-weight: 900;
+  margin: 20px 0 10px;
+  color: #fff;
+}
+
+.hurray-content p {
+  color: #fff;
+  font-size: 18px;
+  margin-bottom: 20px;
+  letter-spacing: 2px;
+}
+
+/* Stars above trophy */
+.stars {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.stars .star {
+  color: gold;
+  font-size: 28px;
+  animation: twinkle 1.5s infinite ease-in-out alternate;
+}
+
+@keyframes twinkle {
+  from {
+    opacity: 0.6;
+    transform: scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+/* ================= HURRAY TROPHY ================= */
+.trophy {
+  position: relative;
+  width: 140px;
+  height: 160px;
+  margin: 0 auto 20px;
+}
+
+.trophy .cup-body {
+  width: 100px;
+  height: 80px;
+  background: gold;
+  border-radius: 0 0 50% 50%;
+  margin: 0 auto;
+  position: relative;
+  top: 0;
+}
+
+.trophy .handle-left,
+.trophy .handle-right {
+  position: absolute;
+  top: 10px;
+  width: 40px;
+  height: 60px;
+  border: 8px solid gold;
+  border-radius: 50%;
+}
+
+.trophy .handle-left {
+  left: -35px;
+}
+
+.trophy .handle-right {
+  right: -35px;
+}
+
+.trophy .stem {
+  width: 25px;
+  height: 40px;
+  background: gold;
+  margin: 0 auto;
+}
+
+.trophy .base {
+  width: 80px;
+  height: 20px;
+  background: gold;
+  border-radius: 6px;
+  margin: 5px auto 0;
+}
+
+/* Responsive */
+@media(max-width:740px) {
+  .stage-result {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .score-card {
+    width: 120px;
+  }
+
+  .title span {
+    font-size: 22px;
+  }
+
+  :root {
+    --chip-size: 100px;
+  }
+}
+
+
+.hidden {
+  display: none !important;
+}

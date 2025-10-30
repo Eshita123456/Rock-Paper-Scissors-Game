@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rock Paper Scissors</title>
+    <link rel="stylesheet" href="style/style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <!-- ===== HEADER ===== -->
+      <div class="topbar">
+        <div class="title">
+          <span>ROCK</span>
+          <span>PAPER</span>
+          <span>SCISSORS</span>
+        </div>
+        <div class="scores">
+          <div class="score-card">
+            <p class="label">COMPUTER<br />SCORE</p>
+            <p class="value" id="cpuScore">0</p>
+          </div>
+          <div class="score-card">
+            <p class="label">YOUR<br />SCORE</p>
+            <p class="value" id="userScore">0</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Selection Stage -->
+      <section id="stage-select" class="stage stage-select">
+        <div class="graph">
+          <div class="line l1"></div>
+          <div class="line l2"></div>
+          <div class="line l3"></div>
+
+          <button class="chip chip--rock" data-choice="rock">
+            <img src="assets/rock.svg" alt="rock" />
+          </button>
+          <button class="chip chip--paper" data-choice="paper">
+            <img src="assets/paper.svg" alt="paper" />
+          </button>
+          <button class="chip chip--scissors" data-choice="scissors">
+            <img src="assets/scissors.svg" alt="scissors" />
+          </button>
+        </div>
+      </section>
+
+      <!-- Result Stage -->
+      <section id="stage-result" class="stage stage-result hidden">
+        <div class="pick">
+          <p class="pick__label">YOU PICKED</p>
+          <div id="youPick" class="chip chip--blank"></div>
+        </div>
+
+        <div class="result-center">
+          <p id="resultText" class="result-text">
+            YOU WIN<br /><span>AGAINST PC</span>
+          </p>
+          <button id="playAgain" class="btn">PLAY AGAIN</button>
+          <!-- replace replay button -->
+          <button id="nextBtn" class="btn hidden">NEXT</button>
+        </div>
+
+        <div class="pick">
+          <p class="pick__label">PC PICKED</p>
+          <div id="pcPick" class="chip chip--blank"></div>
+        </div>
+      </section>
+
+      <!-- Hurray Stage -->
+      <section id="hurray" class="overlay hidden">
+        <div class="hurray-content">
+          <div class="stars">
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+          </div>
+
+          <div class="trophy">
+            <div class="cup-body"></div>
+            <div class="handle-left"></div>
+            <div class="handle-right"></div>
+            <div class="stem"></div>
+            <div class="base"></div>
+          </div>
+
+          <h2>HURRAY!!</h2>
+          <p>YOU WON THE GAME</p>
+          <button id="hurrayPlayAgain" class="btn">PLAY AGAIN</button>
+        </div>
+      </section>
+
+      <!-- Rules -->
+      <button id="rulesBtn" class="rules-btn">RULES</button>
+      <aside id="rulesCard" class="rules hidden" aria-live="polite">
+        <button id="closeRules" class="rules__close" aria-label="Close rules">
+          ✕
+        </button>
+        <h3>Game Rules</h3>
+        <ul>
+          <li>
+            Rock beats scissors, scissors beat paper, and paper beats rock.
+          </li>
+          <li>A game ends if one side reaches 15 points first.</li>
+          <li>Click on a hand to make your move against the computer.</li>
+          <li>
+            Use "Play Again" to keep the match going, or "Next" to go to Hurray
+            screen.
+          </li>
+        </ul>
+      </aside>
+    </main>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>
