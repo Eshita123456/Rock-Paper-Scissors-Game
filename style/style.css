@@ -107,7 +107,8 @@ body {
   position: absolute;
   height: 6px;
   background: #000;
-  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.25);
+  border-radius: 20px;
 }
 
 .l1 {
@@ -180,7 +181,7 @@ body {
 /* Rock winner glow = Blue */
 .stage-result .chip.winner.rock::before,
 .stage-result .chip.winner.rock::after {
-  border: 20px solid rgba(0, 116, 224, 0.6);
+  border: 20px solid rgba(2, 117, 194, 0.815);
 }
 
 /* Paper winner glow = Orange */
@@ -195,42 +196,69 @@ body {
   border: 20px solid rgba(143, 45, 226, 0.6);
 }
 
+/* ===== Four Glow Rings Behind Winner Chip ===== */
+.stage-result .chip.winner {
+  position: relative;
+  z-index: 2;
+}
 
-
-/* Base glow setup - applies only when .winner is added */
+/* Common ring base for all winner types */
 .stage-result .chip.winner::before,
-.stage-result .chip.winner::after {
+.stage-result .chip.winner::after,
+.stage-result .chip.winner .ring1,
+.stage-result .chip.winner .ring2 {
   content: "";
   position: absolute;
   top: 50%;
   left: 50%;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  animation: pulse 1.5s infinite ease-in-out;
-  z-index: -1;
-}
-
-/* Inner glow ring */
-.stage-result .chip.winner::before {
   width: 200px;
   height: 200px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  z-index: -1;
+  opacity: 0.8;
+  animation: ringPulse 2.5s infinite ease-in-out;
 }
 
-/* Outer glow ring */
-.stage-result .chip.winner::after {
-  width: 260px;
-  height: 260px;
-  animation-delay: 0.7s;
+/* Add timing offsets to each ring for a layered effect */
+.stage-result .chip.winner::after { animation-delay: 0.5s; }
+.stage-result .chip.winner .ring1 { animation-delay: 1s; }
+.stage-result .chip.winner .ring2 { animation-delay: 1.5s; }
+
+/* Color styles based on winner type */
+.stage-result .chip.winner.rock::before,
+.stage-result .chip.winner.rock::after,
+.stage-result .chip.winner.rock .ring1,
+.stage-result .chip.winner.rock .ring2 {
+  background: radial-gradient(hsla(209, 82%, 49%, 0.4), transparent 70%);
 }
 
-/* Pulse animation */
-@keyframes pulse {
+.stage-result .chip.winner.paper::before,
+.stage-result .chip.winner.paper::after,
+.stage-result .chip.winner.paper .ring1,
+.stage-result .chip.winner.paper .ring2 {
+  background: radial-gradient(rgba(236, 169, 34, 0.4), transparent 70%);
+}
+
+.stage-result .chip.winner.scissors::before,
+.stage-result .chip.winner.scissors::after,
+.stage-result .chip.winner.scissors .ring1,
+.stage-result .chip.winner.scissors .ring2 {
+  background: radial-gradient(rgba(143, 45, 226, 0.4), transparent 70%);
+}
+
+/* Smooth pulse animation */
+@keyframes ringPulse {
   0% {
-    transform: translate(-50%, -50%) scale(0.8);
-    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.9);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.4);
+    opacity: 0.5;
   }
   100% {
-    transform: translate(-50%, -50%) scale(1.4);
+    transform: translate(-50%, -50%) scale(1.8);
     opacity: 0;
   }
 }
@@ -251,9 +279,10 @@ body {
   display: grid;
   place-items: center;
   background: #fff;
-  box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
   position: relative;
-  border: 20px solid transparent; /* placeholder, replaced by below classes */
+  border: 20px solid transparent;
+  /* placeholder, replaced by below classes */
 }
 
 .stage-result .chip.rock {
@@ -345,16 +374,20 @@ body {
   position: fixed;
   right: 24px;
   bottom: 24px;
-  padding: 12px 24px;           /* bigger button */
+  padding: 12px 24px;
+  /* bigger button */
   font-size: 16px;
   font-weight: 800;
   background: #fff;
   color: #000;
-  border: 3px solid #000;       /* solid black border */
-  border-radius: 12px;          /* rounded corners */
+  border: 3px solid #000;
+  /* solid black border */
+  border-radius: 12px;
+  /* rounded corners */
   cursor: pointer;
   transition: all 0.2s ease;
 }
+
 .rules-btn:hover {
   background: #000;
   color: #fff;
@@ -386,111 +419,101 @@ body {
 }
 
 
-/* Overlay (Hurray Screen) */
-.overlay {
+/* ===== HURRAY PAGE (UPDATED) ===== */
+
+.hurray {
   position: fixed;
   inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--bg);
+  flex-direction: column;
+  background: #8cc461;
+  color: #fff;
   text-align: center;
-  z-index: 100;
+  z-index: 9999;
 }
 
-.hurray-content {
+.hurray-wrapper {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
 }
 
-.hurray-content h2 {
-  font-size: 48px;
+/* Stars (rotating background effect) */
+.stars-container {
+  position: relative;
+  margin-bottom: -60px;
+  z-index: 0;
+  animation: spinStars 10s linear infinite;
+  /* ⭐ rotation animation */
+}
+
+.stars-img {
+  width: 420px;
+  /* 🔥 Increased from 260px to 420px */
+  opacity: 0.85;
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.6));
+}
+
+/* Trophy (front layer) */
+.trophy-container {
+  z-index: 2;
+}
+
+.trophy-img {
+  width: 200px;
+  /* Slightly bigger */
+  margin-bottom: 10px;
+}
+
+/* Text styling */
+.hurray-title {
+  font-size: 60px;
   font-weight: 900;
-  margin: 20px 0 10px;
+  margin: 10px 0;
   color: #fff;
-}
-
-.hurray-content p {
-  color: #fff;
-  font-size: 18px;
-  margin-bottom: 20px;
   letter-spacing: 2px;
 }
 
-/* Stars above trophy */
-.stars {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
+.hurray-text {
+  font-size: 25px;
+  letter-spacing: 2px;
+  color: #fff;
   margin-bottom: 20px;
 }
 
-.stars .star {
-  color: gold;
-  font-size: 28px;
-  animation: twinkle 1.5s infinite ease-in-out alternate;
+/* Button */
+.hurray .btn.white {
+  background: #fff;
+  color: #000;
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 12px 26px;
+  font-size: 16px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-@keyframes twinkle {
-  from {
-    opacity: 0.6;
-    transform: scale(0.9);
-  }
-
-  to {
-    opacity: 1;
-    transform: scale(1.1);
-  }
+.hurray .btn.white:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
 }
 
-/* Trophy */
-.trophy {
-  position: relative;
-  width: 140px;
-  height: 160px;
-  margin: 0 auto 20px;
-}
-
-.trophy .cup-body {
-  width: 100px;
-  height: 80px;
-  background: gold;
-  border-radius: 0 0 50% 50%;
-  margin: 0 auto;
-}
-
-.trophy .handle-left,
-.trophy .handle-right {
-  position: absolute;
-  top: 10px;
-  width: 40px;
-  height: 60px;
-  border: 8px solid gold;
-  border-radius: 50%;
-}
-
-.trophy .handle-left {
-  left: -35px;
-}
-
-.trophy .handle-right {
-  right: -35px;
-}
-
-.trophy .stem {
-  width: 25px;
-  height: 40px;
-  background: gold;
-  margin: 0 auto;
-}
-
-.trophy .base {
-  width: 80px;
-  height: 20px;
-  background: gold;
-  border-radius: 6px;
-  margin: 5px auto 0;
+/* Rules button */
+#rules-btn-hurray {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #fff;
+  color: #000;
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+  border: none;
 }
 
 /* ===================== Responsive ===================== */
